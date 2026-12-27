@@ -2,38 +2,64 @@
 
 # What can I do?
 
-| I want to… | Type this in Windows PowerShell | More |
+Press **Win+R**, type `powershell` and press **Enter**.
+
+### Find the print service
+
+**PowerShell • paste this line**
+
+```powershell
+Get-Service | Out-GridView
+```
+
+Type `spool` in **Filter**. Read the print spooler’s **Status**. Clear the box. Click a column heading to sort. The window shows a snapshot.
+
+### See processes, printers or files
+
+**PowerShell • pick any line**
+
+```powershell
+Get-Process | Out-GridView
+Get-Printer | Out-GridView
+dir $env:windir | Out-GridView
+```
+
+The left side supplies the rows. The right side displays them. Try `Get-Process` on its own.
+
+### Call it “list”
+
+**PowerShell • change • use an unused name for this session**
+
+```powershell
+Set-Alias list Get-ChildItem
+list $env:windir -Directory
+list $env:windir -File
+```
+
+`dir` and `ls` already work. Now try `list` by itself. If `list` is taken, pick a different name [p. 34](#p30).
+
+### See the choices
+
+**PowerShell • browse commands and their options**
+
+```powershell
+Show-Command -PassThru
+```
+
+Type `printer` in **Name**. Select `Get-Printer`. **OK** shows you the command without running it.
+
+| I want to… | Windows PowerShell | More |
 |---|---|---|
-| Fetch a web page as text | `curl.exe https://example.com/` | [p. 2](#web) |
-| Read just the response headers | `curl.exe --head https://example.com/` | [p. 2](#web) |
-| Show my current folder | `Get-Location` | [p. 3](#files-and-logs) |
-| List the files and folders here | `Get-ChildItem` | [p. 3](#files-and-logs) |
-| List just the PDFs here | `Get-ChildItem -File -Filter '*.pdf'` | [p. 12](#p08) |
-| See free space on each drive | `Get-PSDrive -PSProvider FileSystem` | [p. 3](#files-and-logs) |
-| Find this PC’s name | `hostname.exe` | [p. 5](#this-pc) |
-| Find out who I’m signed in as | `whoami.exe` | [p. 30](#p26) |
-| See this PC’s IP addresses | `ipconfig` | [p. 16](#p12) |
-| See which network links are up | `Get-NetAdapter` | [p. 4](#network-and-printing) |
-| List the installed printers | `Get-Printer` | [p. 15](#p11) |
-| List the configured printer ports | `Get-PrinterPort` | [p. 15](#p11) |
-| Check the print service | `Get-Service -Name Spooler` | [p. 21](#p17) |
-| See what’s running | `Get-Process` | [p. 5](#this-pc) |
-| Look up earlier commands | `Get-History` | [p. 10](#p06) |
-| Find other printer commands | `Get-Command -Noun '*Print*'` | [p. 8](#p04) |
-| See the options for listing files | `Get-Command Get-ChildItem -Syntax` | [p. 9](#p05) |
-| Browse commands in a window | `Show-Command -PassThru` | [p. 8](#p04) |
+| Fetch a web page | `curl.exe https://example.com/` | [p. 2](#web) |
+| List files and folders here | `dir` | [p. 3](#files-and-logs) |
+| See my network addresses | `ipconfig` | [p. 4](#network-and-printing) |
+| Find other printer commands | `Get-Command -Noun '*Print*'` | [p. 5](#this-pc) |
 
-**Open Windows PowerShell** with **Win+R**, type `powershell.exe` and press **Enter**. Pick any row. Each row stands alone. For a missing command, see [p. 8](#p04). The two web examples contact `example.com`.
+**[Printable PDF](Windows-CLI.pdf)** · Windows at the command line · Edition 3 · Print on US Letter at actual size.
 
-> **More commands**   Web [p. 2](#web)   •   Files and logs [p. 3](#files-and-logs)   •   Network and printing [p. 4](#network-and-printing)   •   This PC [p. 5](#this-pc)
+References  ·  [Out-GridView](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/out-gridview?view=powershell-5.1)  ·  [Show-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/show-command?view=powershell-5.1)  ·  [Get-ChildItem](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1)  ·  [Set-Alias](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/set-alias?view=powershell-5.1)  ·  [Get-Alias](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-alias?view=powershell-5.1)
 
-Look up an **error message** on [p. 6](#p02) or a **command name** on [p. 35](#p31). **Change** marks actions that write files, alter settings or interrupt work.
-
-**[Printable PDF](Windows-CLI.pdf)** · Windows at the command line · Edition 2 · Print on US Letter at actual size.
-
-References  ·  [curl on Windows](https://learn.microsoft.com/en-us/windows/curl/)  ·  [Get-ChildItem](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1)  ·  [Get-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer)  ·  [ipconfig](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig)  ·  [Show-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/show-command?view=powershell-5.1)
-
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -76,7 +102,7 @@ Type `$LASTEXITCODE` next. Zero means curl reported success. `--fail` makes most
 
 References  ·  [curl on Windows](https://learn.microsoft.com/en-us/windows/curl/)  ·  [curl options](https://curl.se/docs/manpage.html)  ·  [Invoke-WebRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -87,15 +113,15 @@ References  ·  [curl on Windows](https://learn.microsoft.com/en-us/windows/curl
 | I want to… | Type this in Windows PowerShell |
 |---|---|
 | Show the current folder | `Get-Location` |
-| List files including hidden ones | `Get-ChildItem -File -Force` |
-| List just the subfolders | `Get-ChildItem -Directory` |
+| List files including hidden ones | `dir -File -Force` |
+| List just the subfolders | `dir -Directory` |
 | Go up one folder | `Set-Location ..` |
 | Go to my home folder | `Set-Location $HOME` |
 | Find PDFs under Downloads | `Get-ChildItem "$HOME\Downloads\*.pdf" -File -Recurse` |
 | Check free space on drive C | `Get-PSDrive -Name C` |
 | Open a known drawing | `Invoke-Item -LiteralPath 'D:\Line 2\Brake.pdf'` |
 
-A listing without a path starts in your current folder. Substitute real paths for the examples. Check the full filename before opening it. Downloads may have moved. See [p. 12](#p08).
+`dir` is short for `Get-ChildItem` in PowerShell. Use it alone to list this folder, or name it yourself on [p. 34](#p30). Substitute real paths for the examples. Check the full filename before opening it. Downloads may have moved. See [p. 12](#p08).
 
 ### Follow a fault as it happens
 
@@ -125,7 +151,7 @@ Copy-Item -LiteralPath 'D:\press.log' -Destination 'D:\Reports\press-1.log'
 
 References  ·  [Get-ChildItem](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1)  ·  [Get-Content](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content?view=powershell-5.1)  ·  [Select-String](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string?view=powershell-5.1)  ·  [Copy-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/copy-item?view=powershell-5.1)  ·  [Get-PSDrive](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-psdrive?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -155,7 +181,7 @@ Use the printer **Name** from the print dialog in place of `Line 2`. Use its **P
 
 ### Which test answers my question?
 
-**Ping** asks whether an echo comes back. **TCP** asks if a connection opens on the specified port. **Get-PrintJob** asks what Windows still has in a queue. A printer can accept TCP while Windows refuses to install it. See [p. 22](#p18).
+What could give the same symptom? Pick a test where the two causes predict different results. **Ping** asks whether an echo comes back. **TCP** asks if a connection opens on the specified port. **Get-PrintJob** asks what Windows still has in a queue. A printer can accept TCP while Windows refuses to install it. See [p. 22](#p18).
 
 > **Keep the whole reply.** For `Destination host unreachable`, the address immediately after `Reply from` tells you who reported the failure. It can be your own PC. See [p. 18](#p14).
 
@@ -163,7 +189,7 @@ For a direct cable, record the original adapter settings on [p. 24](#p20) before
 
 References  ·  [ping](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping)  ·  [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)  ·  [Get-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer)  ·  [Get-PrintJob](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printjob)  ·  [Find-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/find-netroute)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -201,7 +227,7 @@ References  ·  [ping](https://learn.microsoft.com/en-us/windows-server/administ
 
 References  ·  [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-5.1)  ·  [Get-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)  ·  [Get-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-5.1)  ·  [Get-Help](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help?view=powershell-5.1)  ·  [Show-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/show-command?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -211,7 +237,7 @@ References  ·  [Get-Process](https://learn.microsoft.com/en-us/powershell/modul
 
 Read the first error and the line immediately above it. A later error may only tell you that the first operation left nothing to work with.
 
-| Words or symptom | First thing to establish | Page |
+| Words or symptom | Question worth asking | Page |
 |---|---|---|
 | `>>` instead of the usual prompt | PowerShell is waiting for the rest of a line. | [p. 7](#p03) |
 | `is not recognized` | Which shell? Is the command installed there? | [p. 7](#p03) [p. 8](#p04) |
@@ -235,7 +261,7 @@ Read the first error and the line immediately above it. A later error may only t
 
 References  ·  [ping](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping)  ·  [Windows errors](https://learn.microsoft.com/en-us/windows/win32/seccrypto/common-hresult-values)  ·  [Resolve-Path](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/resolve-path?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -281,7 +307,7 @@ Type only `Get-Location`, then **Enter**. Windows prints the current folder. Whe
 
 References  ·  [Start PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/starting-windows-powershell)  ·  [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)  ·  [Command precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -321,11 +347,13 @@ Each tab groups inputs that can go together. A star marks a required input. A ch
 
 > **No window?** Try the text queries in `powershell.exe`. A module is a package of related commands. If yours is missing, check the shell on [p. 7](#p03) and local syntax on [p. 9](#p05).
 
+For a table you can filter, try `Get-Command -Noun '*Print*' | Out-GridView` on [p. 1](#p01).
+
 **CMD**  Type `help` to browse. Try `help dir` for directory listings or `ipconfig /?` for that program’s own menu.
 
 References  ·  [Show-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/show-command?view=powershell-5.1)  ·  [Get-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-5.1)  ·  [Get-Help](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -372,7 +400,7 @@ Test-NetConnection -ComputerName 192.0.2.71 -Port 9100
 
 References  ·  [PowerShell syntax](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_syntax?view=powershell-5.1)  ·  [Get-Help](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help?view=powershell-5.1)  ·  [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -413,7 +441,7 @@ Get-PSReadLineKeyHandler
 
 References  ·  [Get-History](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-history?view=powershell-5.1)  ·  [PSReadLine](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline)  ·  [Key bindings](https://learn.microsoft.com/en-us/powershell/module/psreadline/get-psreadlinekeyhandler)  ·  [doskey](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/doskey)  ·  [curl on Windows](https://learn.microsoft.com/en-us/windows/curl/)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -459,7 +487,7 @@ PortName   : ShopEast
 
 References  ·  [Get-Member](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member?view=powershell-5.1)  ·  [Select-Object](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-object?view=powershell-5.1)  ·  [Format-List](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/format-list?view=powershell-5.1)  ·  [Pipelines](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -502,7 +530,7 @@ Get-ChildItem -LiteralPath 'D:\Line 2' -Filter '*rev*.pdf' -File
 
 References  ·  [Get-ChildItem](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1)  ·  [Get-Location](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location?view=powershell-5.1)  ·  [Set-Location](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location?view=powershell-5.1)  ·  [dir](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir)  ·  [Directory.GetFiles Method](https://learn.microsoft.com/en-us/dotnet/api/system.io.directory.getfiles?view=netframework-4.8.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -545,7 +573,7 @@ Get-Location
 
 References  ·  [Resolve-Path](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/resolve-path?view=powershell-5.1)  ·  [Test-Path](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-path?view=powershell-5.1)  ·  [Invoke-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/invoke-item?view=powershell-5.1)  ·  [ReadAllBytes](https://learn.microsoft.com/en-us/dotnet/api/system.io.file.readallbytes)  ·  [Working directory](https://learn.microsoft.com/en-us/dotnet/api/system.environment.currentdirectory)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -553,37 +581,37 @@ References  ·  [Resolve-Path](https://learn.microsoft.com/en-us/powershell/modu
 
 ## 14 · Nothing came out
 
-First check the machine. Read the display for a jam, paper size, open cover, held job or release code. A queue named “Line 2” might feed the printer upstairs. Find the physical destination before submitting another copy.
+A printer answers a ping, but no label comes out. What did the reply prove? Something at that address answered an echo request. You still have to connect the job to the machine.
 
-### Follow one job
+### Where could the job be?
 
-| Point to check | What to look for | Where to go |
+| Possibility | What would distinguish it? | Look here |
 |---|---|---|
-| 1  Document | Correct revision and page range in the viewer. | File [p. 13](#p09) |
-| 2  Print dialog | Selected queue. “Microsoft Print to PDF” creates a file. | Queue [p. 15](#p11) |
-| 3  Windows queue | Is the job waiting? Is the local spooler running? | Jobs [p. 21](#p17) |
-| 4  Windows port | USB, network device or print server? Match by port name. | Port [p. 15](#p11) |
-| 5  Address | Compare the panel, configured target and the line you typed. | Addresses [p. 17](#p13) |
-| 6  Path | Which adapter carried the request? Who replied? | Link [p. 16](#p12) [p. 18](#p14) [p. 19](#p15) |
-| 7  Service | Can this PC reach the configured TCP port? | TCP [p. 20](#p16) |
-| 8  Physical result | Does the right page emerge at the intended machine? | Report [p. 38](#p34) |
+| Went elsewhere | The selected queue’s destination differs from the machine in front of you. | Port [p. 15](#p11), panel [p. 17](#p13) |
+| Waiting on this PC | The same job ID is still visible with a hold or error. Record that status. | Jobs [p. 21](#p17) |
+| Waiting on a server | The queue points to a share. The server has its own view of the job. | Share [p. 15](#p11) [p. 22](#p18) |
+| Held at the printer | The panel lists a release code, stock mismatch or open cover for this job. | Panel and tray [p. 38](#p34) |
+| Wrong document | Compare the title block and page range with the work order. | File [p. 13](#p09) |
 
-### Check the local end without sending a job
+### Does this PC reach the actual print service?
 
-**PowerShell**
+**PowerShell • sample direct connection, using the assigned address and port**
 
 ```powershell
-Get-Printer | Format-List Name,PortName
-Get-Service -Name Spooler
+Test-NetConnection 192.0.2.71 -Port 9100
 ```
 
-If the queue is missing, see [p. 22](#p18). If many people use a shared queue, ask whether another station has **just printed to that very queue**. A success there narrows the comparison to what differs between stations.
+**True** rules out a total loss of contact with that endpoint at that instant. The test sends no label. **False** leaves several possibilities, including a closed port, a filter and a broken path. See [p. 18](#p14) [p. 19](#p15) [p. 20](#p16). A USB queue has no need for this test.
 
-> **Before retrying**  Ask whether a duplicate would cause trouble. A held label or traveler may print after a fault clears. Count the waiting jobs on [p. 21](#p17) first.
+### What would another station tell you?
+
+If someone else just printed to the **same queue** and saw paper at the **same machine**, what differs? Compare the selected queue, account, document and time. Two queues can share a friendly name and use different ports.
+
+> **Before retrying**   A held label can still emerge after a fault clears. A job that disappeared from one queue may be waiting in another. Check for duplicates before sending a second copy.
 
 References  ·  [Get-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer)  ·  [Get-PrinterPort](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printerport)  ·  [Get-PrintJob](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printjob)  ·  [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -630,7 +658,7 @@ Protocol    : 1
 
 References  ·  [Get-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer)  ·  [Get-PrinterPort](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printerport)  ·  [TCP/IP port fields](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-tcpipprinterport)  ·  [Get-PrintJob](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printjob)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -675,7 +703,7 @@ Check the port, cable, dock and link indication. An automatically assigned `169.
 
 References  ·  [ipconfig](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig)  ·  [Get-NetAdapter](https://learn.microsoft.com/en-us/powershell/module/netadapter/get-netadapter)  ·  [Get-NetIPConfiguration](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipconfiguration)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -711,7 +739,7 @@ Matching numbers cannot establish that two switch ports share a network. A separ
 
 References  ·  [Find-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/find-netroute)  ·  [New-NetIPAddress](https://learn.microsoft.com/en-us/powershell/module/nettcpip/new-netipaddress)  ·  [Get-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netroute)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -764,7 +792,7 @@ No echo reply arrived before the deadline. A device or firewall can ignore echo 
 
 References  ·  [ping](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping)  ·  [TCP/IP troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-tcp-ip-communication-guidance)  ·  [arp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -814,7 +842,7 @@ Get-NetNeighbor -InterfaceIndex 12 -IPAddress 192.0.2.71
 
 References  ·  [Find-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/find-netroute)  ·  [Get-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netroute)  ·  [Get-NetNeighbor](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netneighbor)  ·  [arp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -865,7 +893,7 @@ TcpTestSucceeded : True
 
 References  ·  [nslookup](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup)  ·  [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)  ·  [ping](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -902,7 +930,7 @@ If an extra page is acceptable, open the queue first. Print **one** identified p
 
 References  ·  [Get-PrintJob](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printjob)  ·  [Get-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer)  ·  [Get-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)  ·  [Sc.exe query](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -946,7 +974,7 @@ Add-Printer -ConnectionName '\\print01\Line2'
 
 References  ·  [Add-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/add-printer)  ·  [PrintUIEntry](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32-printui)  ·  [Windows errors](https://learn.microsoft.com/en-us/windows/win32/seccrypto/common-hresult-values)  ·  [RAW printing](https://learn.microsoft.com/en-us/windows/win32/printdocs/writeprinter)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -980,7 +1008,7 @@ These reconstructed calls use invented names and addresses. Each line records on
 
 References  ·  [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)  ·  [ReadAllBytes](https://learn.microsoft.com/en-us/dotnet/api/system.io.file.readallbytes)  ·  [GetStream](https://learn.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.getstream)  ·  [TcpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.-ctor?view=netframework-4.8.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1024,7 +1052,7 @@ Look for whether DNS servers are supplied through DHCP or set statically. Copy t
 
 References  ·  [Get-NetIPInterface](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipinterface)  ·  [Get-NetIPAddress](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netipaddress)  ·  [Get-DnsClientServerAddress](https://learn.microsoft.com/en-us/powershell/module/dnsclient/get-dnsclientserveraddress)  ·  [Netsh interface](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1077,7 +1105,7 @@ Reconnect to the original authorized network. Check `ipconfig /all` and `netsh i
 
 References  ·  [Netsh interface](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface)  ·  [New-NetIPAddress](https://learn.microsoft.com/en-us/powershell/module/nettcpip/new-netipaddress)  ·  [ipconfig](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1124,7 +1152,7 @@ Use a space after `-p`. Keep the port out of the hostname. Compare the fingerpri
 
 References  ·  [Windows SSH](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse)  ·  [ssh manual](https://man.openbsd.org/ssh)  ·  [OpenSSH](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview)  ·  [WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1169,7 +1197,7 @@ The source comes first. `scp` uses **capital P** for the port. `ssh` uses lowerc
 
 References  ·  [scp manual](https://man.openbsd.org/scp)  ·  [mstsc](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)  ·  [SSH key management](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1208,7 +1236,7 @@ With permission to interrupt Search, press **Ctrl+Shift+Esc**, open **Details** 
 
 References  ·  [Windows Search](https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/fix-problems-in-windows-search)  ·  [Search indexing](https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues)  ·  [Text services](https://learn.microsoft.com/en-us/windows/win32/tsf/64-bit-platform-considerations)  ·  [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1249,7 +1277,7 @@ reg query "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v AllowClipboardHis
 
 References  ·  [Clipboard](https://support.microsoft.com/en-us/windows/apps/using-the-clipboard)  ·  [Per-user services](https://learn.microsoft.com/en-us/windows/application-management/per-user-services-in-windows)  ·  [Settings shortcuts](https://learn.microsoft.com/en-us/windows/apps/develop/launch/launch-settings)  ·  [Clipboard policy](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-experience)  ·  [reg query](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-query)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1293,7 +1321,7 @@ Get-Command sc -All
 
 References  ·  [Get-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)  ·  [Set-Content](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-content?view=powershell-5.1)  ·  [Sc.exe query](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query)  ·  [UAC](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works)  ·  [Start-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1328,7 +1356,7 @@ With permission to interrupt the displays, **Win+Ctrl+Shift+B** requests a graph
 
 References  ·  [Blank screens](https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows)  ·  [ver](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ver)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1372,7 +1400,7 @@ Record the result. Follow the approved restart procedure if required. Repeat the
 
 References  ·  [sfc](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc)  ·  [File repair](https://support.microsoft.com/en-us/windows/experience/backup-recovery/using-system-file-checker-in-windows)  ·  [Windows image repair](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image)  ·  [DISM packages](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-operating-system-package-servicing-command-line-options)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1417,49 +1445,56 @@ Check the final result. Open a **new** `pwsh.exe` session and read `$PSVersionTa
 
 References  ·  [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)  ·  [WinGet list](https://learn.microsoft.com/en-us/windows/package-manager/winget/list)  ·  [WinGet upgrade](https://learn.microsoft.com/en-us/windows/package-manager/winget/upgrade)  ·  [Command precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
 <a id="p30"></a>
 
-## 34 · What does a saved shortcut do?
+## 34 · Give a command your own name
 
-Someone says “type `static`” or “run `dhcp`.” These names may exist only in that person’s PowerShell session. Inspect them before touching an adapter.
-
-**PowerShell • examine the definitions without calling them**
-
-```powershell
-Get-Command static,dhcp -All -ListImported | Format-List Name,CommandType,Definition
-$PROFILE
-Test-Path -LiteralPath $PROFILE
-Get-ExecutionPolicy -List
-```
-
-| Kind | Where to look |
+| I want to… | Windows PowerShell |
 |---|---|
-| Alias | A short name points to another command. Use `Get-Alias -Name cd` to see an example. |
-| Function | A named block can run several operations. Read the definition for adapter names, addresses and actions on failure. |
-| Script | A `.ps1` file contains instructions. Open the verified file as text before considering execution. |
-| Profile | Startup code for this user and host. If the profile exists, `notepad.exe $PROFILE` opens it for inspection. Leave it unchanged. |
-| No match | Try the same account and shell version as the original session. A temporary function disappears when that window closes. |
+| List the files and folders here | `dir` |
+| See what `dir` calls | `Get-Alias dir` |
+| Find every alias for that command | `Get-Alias -Definition Get-ChildItem` |
+| See my current aliases | `Get-Alias` |
+| See whether `list` is taken | `Get-Command list -All` |
+| See what runs if I type `curl` | `Get-Command curl -All` |
 
-### Make one harmless shortcut for this window
+**Why “child”?** Open a folder. Its files and subfolders are its children. `Get-ChildItem` lists that level. Add `-Recurse` to go deeper. See [p. 12](#p08).
 
-**PowerShell • temporary definition, followed by a separate use**
+### Give a command a name
+
+An unknown name gives a “not recognized” error. That’s what you want here. If a name already works, choose another. `Set-Alias` can redefine an alias or hide another command.
+
+**PowerShell • change • pick a definition for this session**
 
 ```powershell
-function Show-QueuePort { Get-Printer | Format-List Name,PortName }
-Show-QueuePort
+Set-Alias list Get-ChildItem
+Set-Alias printers Get-Printer
+Set-Alias processes Get-Process
 ```
 
-The first line stores the instructions. The second line runs them. Close this window to discard the definition. To inspect the function, ask for `Get-Command Show-QueuePort -Syntax` or `(Get-Command Show-QueuePort).Definition`.
+Type `list -Directory`, `printers` or `processes`. The same options work under either name. Check someone else’s shortcuts with `Get-Command static,dhcp -All` before using them on an adapter [p. 24](#p20).
 
-> **Read before running.** `.\nic.ps1` invokes code from the current folder. `. $PROFILE` executes a profile in the current session. Changing execution policy affects script handling and cannot grant adapter permissions. If a shortcut failed halfway through, inspect the actual settings on [p. 24](#p20).
+### Give a whole line a name
 
-References  ·  [Profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-5.1)  ·  [Get-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-executionpolicy?view=powershell-5.1)  ·  [Functions](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-5.1)  ·  [Command precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-5.1)
+**PowerShell • change • functions remember the options too**
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+```powershell
+function files { Get-ChildItem -File }
+function folders { Get-ChildItem -Directory }
+function pdfs { Get-ChildItem -File -Filter '*.pdf' }
+```
+
+Type `pdfs` in a folder with PDFs. Try `files` there. To read the definition, use `(Get-Command pdfs).Definition`. Close the session to discard these names.
+
+> **Keep a name.** If personal profiles are allowed, `$PROFILE` shows the startup file for this user and host. Check with `Test-Path $PROFILE`. If it exists, open it with `notepad.exe $PROFILE`. Add just the definition on a new line, save and reopen the same shell. Leave existing lines intact. If it’s missing or blocked, use the temporary names above.
+
+References  ·  [Aliases](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_aliases?view=powershell-5.1)  ·  [Set-Alias](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/set-alias?view=powershell-5.1)  ·  [Get-Alias](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-alias?view=powershell-5.1)  ·  [Profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-5.1)  ·  [Command precedence](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence?view=powershell-5.1)  ·  [Functions](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions?view=powershell-5.1)
+
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1484,19 +1519,19 @@ References  ·  [Profiles](https://learn.microsoft.com/en-us/powershell/module/m
 | `Copy-Item` | Preview or make a file copy | [p. 3](#files-and-logs) |
 | `ctfmon.exe` | Recognize a text input component | [p. 28](#p24) |
 | `curl`, `curl.exe` | Fetch web pages, headers and files | [p. 2](#web) [p. 10](#p06) |
-| `dir` | List a folder in CMD or PS | [p. 10](#p06) [p. 12](#p08) |
+| `dir` | List a folder in CMD or PS | [p. 1](#p01) [p. 34](#p30) |
 | `DISM.exe` | Check or repair a Windows image | [p. 32](#p28) |
 | `doskey /history` | Review recent CMD lines | [p. 10](#p06) |
 | `exit` | Leave a remote shell | [p. 26](#p22) |
 | `Find-NetRoute` | Determine source address and route | [p. 19](#p15) |
 | `Format-List` | Read fields vertically | [p. 11](#p07) [p. 15](#p11) |
+| `function` | Give a whole line a name | [p. 34](#p30) |
 | `Get-Alias` | Look up a short name | [p. 34](#p30) |
-| `Get-ChildItem` | Find files and folders | [p. 3](#files-and-logs) [p. 12](#p08) |
+| `Get-ChildItem` | List a folder as `dir` or `ls` | [p. 12](#p08) [p. 34](#p30) |
 | `Get-CimInstance` | Read standard TCP/IP port records | [p. 15](#p11) |
 | `Get-Command` | Discover commands and syntax | [p. 8](#p04) [p. 9](#p05) |
 | `Get-Content` | Read or follow a log | [p. 3](#files-and-logs) |
 | `Get-DnsClientServerAddress` | Show name servers | [p. 24](#p20) |
-| `Get-ExecutionPolicy` | Inspect script policies | [p. 34](#p30) |
 | `Get-Help` | Read one parameter or examples | [p. 5](#this-pc) [p. 9](#p05) |
 | `Get-History` | Review this PowerShell session | [p. 10](#p06) |
 | `Get-Item` | Inspect an exact name, length and date | [p. 13](#p09) |
@@ -1505,7 +1540,7 @@ References  ·  [Profiles](https://learn.microsoft.com/en-us/powershell/module/m
 
 References  ·  [Get-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-command?view=powershell-5.1)  ·  [Get-Help](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help?view=powershell-5.1)  ·  [Automatic variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1538,7 +1573,8 @@ For a printer, follow **Name** to the Windows queue and **PortName** to its conn
 | `ipconfig` | Read the PC’s addresses and mask | [p. 16](#p12) |
 | `ipconfig /all` | Check DHCP, adapters and DNS | [p. 16](#p12) [p. 25](#p21) |
 | `ipconfig /renew` | Request a lease on a DHCP adapter | [p. 24](#p20) [p. 25](#p21) |
-| `ls` | Recognize a PowerShell alias | [p. 10](#p06) |
+| `list` | Make your own alias | [p. 1](#p01) [p. 34](#p30) |
+| `ls` | List a folder | [p. 1](#p01) [p. 34](#p30) |
 | `ms-settings:clipboard` | Open clipboard preferences | [p. 29](#p25) |
 | `mstsc.exe` | Connect to a Windows desktop | [p. 27](#p23) |
 | `netsh interface ipv4` | Inspect or change an adapter | [p. 24](#p20) [p. 25](#p21) |
@@ -1550,7 +1586,7 @@ For a printer, follow **Name** to the Windows queue and **PortName** to its conn
 
 References  ·  [Get-NetAdapter](https://learn.microsoft.com/en-us/powershell/module/netadapter/get-netadapter)  ·  [Get-Printer](https://learn.microsoft.com/en-us/powershell/module/printmanagement/get-printer)  ·  [Get-Service](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1558,14 +1594,13 @@ References  ·  [Get-NetAdapter](https://learn.microsoft.com/en-us/powershell/mo
 
 ## 37 · Command index   /   New to WSL
 
-Check the linked page before reusing a line from a script.
-
 | Name on screen | Use | Page |
 |---|---|---|
 | `New-NetIPAddress` | Assign an IP address | [p. 24](#p20) |
 | `New-Object` | Recognize a connection attempt | [p. 23](#p19) |
 | `notepad.exe` | Test typing or inspect a profile | [p. 28](#p24) [p. 34](#p30) |
 | `nslookup` | Check the DNS answer | [p. 20](#p16) |
+| `Out-GridView` | Sort and filter results in a window | [p. 1](#p01) [p. 8](#p04) |
 | `ping` | Request an echo and read the reporter | [p. 18](#p14) |
 | `powershell.exe` | Open Windows PowerShell | [p. 7](#p03) [p. 33](#p29) |
 | `PrintUIEntry` | Find the Add Printer wizard | [p. 22](#p18) |
@@ -1580,6 +1615,7 @@ Check the linked page before reusing a line from a script.
 | `select`, `Select-Object` | Keep selected fields or rows | [p. 11](#p07) |
 | `Select-String` | Find a word in a text log | [p. 3](#files-and-logs) |
 | `services.msc` | Inspect services graphically | [p. 28](#p24) [p. 30](#p26) |
+| `Set-Alias` | Give a command your own name | [p. 1](#p01) [p. 34](#p30) |
 | `Set-Content` | Recognize the short-name trap | [p. 30](#p26) |
 | `Set-DnsClientServerAddress` | Change name server settings | [p. 24](#p20) |
 | `Set-Location` | Change PowerShell folder | [p. 12](#p08) |
@@ -1597,7 +1633,7 @@ Check the linked page before reusing a line from a script.
 
 References  ·  [help](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/help)  ·  [Show-Command](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/show-command?view=powershell-5.1)  ·  [PowerShell syntax](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_syntax?view=powershell-5.1)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
 
 ---
 
@@ -1643,13 +1679,13 @@ Print one copy per incident or type into the fields in a PDF reader. Remove priv
 ........................................................................................................
 
 
-### Reproduce and verify
+### What would distinguish the possible causes?
 
-**Exact command or action**
+**Two possible causes / What would each predict?**
 
 ........................................................................................................
 
-**First error or unexpected result**
+**Exact command or action / What actually happened / First error**
 
 ........................................................................................................
 
@@ -1668,4 +1704,4 @@ Print one copy per incident or type into the fields in a PDF reader. Remove priv
 
 > **Quick route**  Queue [p. 15](#p11)   •   Adapter [p. 16](#p12)   •   Ping [p. 18](#p14)   •   Route [p. 19](#p15)   •   TCP [p. 20](#p16)   •   Jobs [p. 21](#p17)   •   Access [p. 30](#p26)
 
-[Commands](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
+[Try it](#p01) · [Messages](#p02) · [Index](#p31) · [Job sheet](#p34)
