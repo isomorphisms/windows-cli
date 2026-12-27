@@ -1,21 +1,41 @@
-# Windows at the command line
+# What can I do?
 
-A field book for technicians using Windows 10 and 11. Start with the job in front of you, the message on the screen or a command you remember.
+| I want to… | Type this in Windows PowerShell | More |
+|---|---|---|
+| Fetch a web page as text | `curl.exe https://example.com/` | [p. 2](Windows-CLI.md#web) |
+| Read just the response headers | `curl.exe --head https://example.com/` | [p. 2](Windows-CLI.md#web) |
+| Show my current folder | `Get-Location` | [p. 3](Windows-CLI.md#files-and-logs) |
+| List the files and folders here | `Get-ChildItem` | [p. 3](Windows-CLI.md#files-and-logs) |
+| List just the PDFs here | `Get-ChildItem -File -Filter '*.pdf'` | [p. 12](Windows-CLI.md#p08) |
+| See free space on each drive | `Get-PSDrive -PSProvider FileSystem` | [p. 3](Windows-CLI.md#files-and-logs) |
+| Find this PC’s name | `hostname.exe` | [p. 5](Windows-CLI.md#this-pc) |
+| Find out who I’m signed in as | `whoami.exe` | [p. 30](Windows-CLI.md#p26) |
+| See this PC’s IP addresses | `ipconfig` | [p. 16](Windows-CLI.md#p12) |
+| See which network links are up | `Get-NetAdapter` | [p. 4](Windows-CLI.md#network-and-printing) |
+| List the installed printers | `Get-Printer` | [p. 15](Windows-CLI.md#p11) |
+| List the configured printer ports | `Get-PrinterPort` | [p. 15](Windows-CLI.md#p11) |
+| Check the print service | `Get-Service -Name Spooler` | [p. 21](Windows-CLI.md#p17) |
+| See what’s running | `Get-Process` | [p. 5](Windows-CLI.md#this-pc) |
+| Look up earlier commands | `Get-History` | [p. 10](Windows-CLI.md#p06) |
+| Find other printer commands | `Get-Command -Noun '*Print*'` | [p. 8](Windows-CLI.md#p04) |
+| See the options for listing files | `Get-Command Get-ChildItem -Syntax` | [p. 9](Windows-CLI.md#p05) |
+| Browse commands in a window | `Show-Command -PassThru` | [p. 8](Windows-CLI.md#p04) |
 
-**[Read online](Windows-CLI.md)** · **[Download the 34-page PDF](https://github.com/isomorphisms/windows-cli/raw/refs/heads/main/Windows-CLI.pdf)**
+**Open Windows PowerShell** with **Win+R**, type `powershell.exe` and press **Enter**. Pick any row. Each command stands alone. The web examples contact `example.com`.
 
-| I want to… | Start here |
-|---|---|
-| Look up a task or an error message | [Jobs](Windows-CLI.md#p01) · [Messages](Windows-CLI.md#p02) |
-| See which commands exist and which options work together | [Find commands](Windows-CLI.md#p04) · [Read the options](Windows-CLI.md#p05) |
-| Find the right revision of a drawing | [Files](Windows-CLI.md#p08) |
-| Trace a print job from the application to the tray | [Nothing came out](Windows-CLI.md#p10) |
-| Work out who reported “Destination host unreachable” | [Read the ping reply](Windows-CLI.md#p14) |
-| Set up a direct cable and restore the laptop afterward | [Record the settings](Windows-CLI.md#p20) · [Bench setup](Windows-CLI.md#p21) |
-| Connect to another machine or copy a report | [Remote access](Windows-CLI.md#p22) |
-| Diagnose desktop or service faults | [Start search](Windows-CLI.md#p24) · [Clipboard](Windows-CLI.md#p25) · [Services](Windows-CLI.md#p26) · [Display](Windows-CLI.md#p27) |
-| Look up a command by name | [Alphabetical index](Windows-CLI.md#p31) |
+**[Download the 38-page PDF](https://github.com/isomorphisms/windows-cli/raw/refs/heads/main/Windows-CLI.pdf)** · **[Read the book online](Windows-CLI.md)**
 
-Print the PDF on US Letter at actual size. The numbered sections in the Markdown match the printed pages. Page 34 is a service ticket you can photocopy or fill in with a PDF reader.
+## What else can I do?
 
-The examples use fictional addresses, paths and equipment names. Check your actual target before using a command. **Change** marks procedures that can alter settings or interrupt work.
+| Job | Windows PowerShell example | More commands |
+|---|---|---|
+| Follow redirects to the final page | `curl.exe --location https://example.com/` | [Web and downloads](Windows-CLI.md#web) |
+| Watch a text log for new faults | `Get-Content 'D:\press.log' -Tail 0 -Wait` | [Files and logs](Windows-CLI.md#files-and-logs) |
+| See jobs still in a queue | `Get-PrintJob -PrinterName 'Line 2'` | [Printing and networking](Windows-CLI.md#network-and-printing) |
+| Find every service with “Print” in its label | `Get-Service -DisplayName '*Print*'` | [This PC](Windows-CLI.md#this-pc) |
+
+Replace the example path and printer name with your own. Use **Ctrl+C** to stop watching a log.
+
+[Error messages](Windows-CLI.md#p02) · [Command index](Windows-CLI.md#p31) · [Service ticket](Windows-CLI.md#p34)
+
+*Windows at the command line* is a field book for technicians using Windows 10 and 11. Print the PDF on US Letter at actual size. Page 38 can be photocopied or filled in using a PDF reader.
